@@ -1,0 +1,16 @@
+switches = ops('switch*')
+
+for sw in switches:
+	for c in sw.inputConnectors:
+		c.disconnect()
+		
+	idx = sw.digits
+	
+	prefixes = ['r', 'rd', 'rdc', 'rdct', 'rdctn']
+	
+	for input_idx, prefix in enumerate(prefixes):
+		target_op = op(f'{prefix}{idx}')
+		if target_op:
+			sw.inputConnectors[input_idx].connect(target_op)
+			
+print('Done connecting!')
