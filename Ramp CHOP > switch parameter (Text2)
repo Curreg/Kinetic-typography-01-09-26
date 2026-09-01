@@ -1,0 +1,9 @@
+switches = ops('switch*')
+
+for sw in switches:
+	
+	if sw.digits is not None:
+		chan_num = sw.digits + 1
+		sw.par.index.expr = f"op('null1')['ramp{chan_num}']"
+
+print('Done setting index expressions!')
