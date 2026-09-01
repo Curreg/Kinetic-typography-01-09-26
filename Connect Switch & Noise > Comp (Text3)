@@ -1,0 +1,15 @@
+comps = ops('comp*')
+
+for c in comps:
+	for conn in c.inputConnectors:
+		conn.disconnect()
+		
+	idx = c.digits
+	
+	sw = op(f'switch{idx}')
+	ns = op(f'noise{idx}')
+	
+	if sw: c.inputConnectors[0].connect(sw)
+	if ns: c.inputConnectors[1].connect(ns)
+
+print('Done connecting all comps!')
